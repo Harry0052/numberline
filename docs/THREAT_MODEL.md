@@ -11,3 +11,7 @@
 
 No security claim is made about source authors, local OS protections, or any
 deployment outside the provided static workflow.
+
+CI checks the resolved Maven dependency coordinates and versions against OSV.
+No source files, user records, or repository credentials are sent to that API.
+The audit is not a guarantee against undisclosed issues.
