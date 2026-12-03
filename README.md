@@ -13,6 +13,8 @@ annotated comparisons drawn from the World Bank's World Development Indicators
 for Germany. Try **Same GDP, different currencies** to see why the engine
 declines arithmetic, or **Rate and proportion** to see exact normalization.
 
+![The live NumberLine comparison reviewer, showing the data-backed comparison menu](docs/live-demo.jpg)
+
 ## Quickstart
 
 With Java 21, Python 3, and Make:
