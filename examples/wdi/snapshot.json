@@ -1,0 +1,99 @@
+{
+  "schemaVersion": "1",
+  "attribution": "The World Bank: World Development Indicators (WDI)",
+  "license": "CC BY 4.0",
+  "economyCode": "DEU",
+  "economyName": "Germany",
+  "series": {
+    "NY.GDP.MKTP.CD": {
+      "name": "GDP (current US$)",
+      "url": "https://data.worldbank.org/indicator/NY.GDP.MKTP.CD",
+      "download": "https://api.worldbank.org/v2/en/indicator/NY.GDP.MKTP.CD?downloadformat=csv",
+      "archiveSha256": "b59613307aabc7ae8132ad79d002f9c5d86e3656542fb9bf6cdde48cfa1f6bda",
+      "providerUpdated": "2026-11-11",
+      "nonemptyCellsInSource": 14811,
+      "values": {
+        "2016": "3536787895179",
+        "2017": "3765351626105.89",
+        "2018": "4055433215301.96",
+        "2019": "3959894794039.21",
+        "2020": "3941398957073.94",
+        "2021": "4355251953410.78",
+        "2022": "4201021706478.62",
+        "2023": "4562207532490.28"
+      }
+    },
+    "NY.GDP.MKTP.CN": {
+      "name": "GDP (current LCU)",
+      "url": "https://data.worldbank.org/indicator/NY.GDP.MKTP.CN",
+      "download": "https://api.worldbank.org/v2/en/indicator/NY.GDP.MKTP.CN?downloadformat=csv",
+      "archiveSha256": "8bc4e0f963553f65e274ce8c829754bea4aa6efb16860b90ab1734cb7b912113",
+      "providerUpdated": "2026-11-11",
+      "nonemptyCellsInSource": 11866,
+      "values": {
+        "2016": "3195210000000",
+        "2017": "3333110000000",
+        "2018": "3434030000000",
+        "2019": "3537280000000",
+        "2020": "3450720000000",
+        "2021": "3682340000000",
+        "2022": "3989390000000",
+        "2023": "4219310000000"
+      }
+    },
+    "SL.UEM.TOTL.ZS": {
+      "name": "Unemployment, total (% of total labor force) (modeled ILO estimate)",
+      "url": "https://data.worldbank.org/indicator/SL.UEM.TOTL.ZS",
+      "download": "https://api.worldbank.org/v2/en/indicator/SL.UEM.TOTL.ZS?downloadformat=csv",
+      "archiveSha256": "385dfa67f3b4a92695dde26277d58184cc54a86cd62298d1e433e3f60117f895",
+      "providerUpdated": "2026-11-11",
+      "nonemptyCellsInSource": 8211,
+      "values": {
+        "2016": "4.104",
+        "2017": "3.781",
+        "2018": "3.384",
+        "2019": "3.163",
+        "2020": "3.881",
+        "2021": "3.594",
+        "2022": "3.137",
+        "2023": "3.071"
+      }
+    },
+    "SP.POP.TOTL": {
+      "name": "Population, total",
+      "url": "https://data.worldbank.org/indicator/SP.POP.TOTL",
+      "download": "https://api.worldbank.org/v2/en/indicator/SP.POP.TOTL?downloadformat=csv",
+      "archiveSha256": "3a11f7a63f61937ea2488dfe08f163bb597fb63b71bb1156a3bccb4b11dbb9d3",
+      "providerUpdated": "2026-11-11",
+      "nonemptyCellsInSource": 17460,
+      "values": {
+        "2016": "82348669",
+        "2017": "82657002",
+        "2018": "82905782",
+        "2019": "83092962",
+        "2020": "83160871",
+        "2021": "83196078",
+        "2022": "83177813",
+        "2023": "83287273"
+      }
+    },
+    "SP.URB.TOTL.IN.ZS": {
+      "name": "Urban population (% of total population)",
+      "url": "https://data.worldbank.org/indicator/SP.URB.TOTL.IN.ZS",
+      "download": "https://api.worldbank.org/v2/en/indicator/SP.URB.TOTL.IN.ZS?downloadformat=csv",
+      "archiveSha256": "2e38bb999cb0daddef56d3e33e3f8b54a88ee31eac7e356bc07b26814ba42614",
+      "providerUpdated": "2026-11-11",
+      "nonemptyCellsInSource": 17490,
+      "values": {
+        "2016": "80.8347870684725",
+        "2017": "80.9842544038853",
+        "2018": "81.1423036204018",
+        "2019": "81.3053991689039",
+        "2020": "81.4700055002738",
+        "2021": "81.6325870653934",
+        "2022": "81.7867852780995",
+        "2023": "81.9034366692129"
+      }
+    }
+  }
+}

@@ -87,3 +87,12 @@ A copy of the working tree without `target/` or `.git` was unpacked at `/tmp/nl-
 ## Residual limits
 
 Exchange rates, inflation, unlisted units, and fuzzy wording are out of scope and are stated in the report limitations. The metric does not score free-text extraction. Hosted CI for this commit is recorded in P07.
+
+## Public World Development Indicators demo
+
+The browser report uses six human-annotated comparisons on WDI observations, not
+the historical 24-case regression fixture. Expected outcome: one compatible
+(normalized equal), four incompatible, one unknown (annotation intentionally
+omitted). The contract tests validate exact classification, specific issue codes,
+source spans against UTF-8 bytes, and presentation of missing annotations versus
+incompatibility. There is no text extraction and no claim of data-source accuracy.

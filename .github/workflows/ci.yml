@@ -25,19 +25,39 @@ jobs:
           java-version: "21"
           cache: maven
 
-      - name: Test
-        run: ./mvnw -B -ntp verify
+      - name: Set up Node
+        uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: "24"
 
-      - name: Demo
-        run: ./scripts/demo.sh
+      - name: Source checks
+        run: |
+          git diff-tree --check -r HEAD
+          ./scripts/check_secrets.sh
+          for file in demo/*.mjs web-tests/*.mjs; do node --check "$file"; done
+          python3 -m py_compile scripts/fetch_data.py scripts/prepare_demo.py
 
-      - name: Upload demo artifacts
+      - name: Test, coverage, and demo
+        run: make verify
+
+      - name: Upload demo and coverage artifacts
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: numberline-demo
           if-no-files-found: error
           path: |
-            target/demo-report.txt
-            target/demo-report.json
-            target/invalid-stderr.txt
+            target/site/
+            target/coverage/
             target/numberline-0.1.0.jar
+
+  dependencies:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - uses: actions/dependency-review-action@2031cfc080254a8a887f58cffee85186f0e49e48
+        with:
+          fail-on-severity: high

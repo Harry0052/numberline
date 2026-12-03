@@ -1,0 +1,36 @@
+openapi: 3.1.0
+info:
+  title: NumberLine static report API
+  version: 1.0.0
+  description: Version 1 read-only CLI-generated report. No uploads and no server-side execution.
+paths:
+  /report.json:
+    get:
+      operationId: fetchReport
+      responses:
+        '200':
+          description: Classification results
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [schemaVersion, tool, document, summary, limitations, comparisons]
+                properties:
+                  schemaVersion: { const: '1' }
+                  tool: { type: object }
+                  document: { type: object }
+                  summary: { type: object }
+                  limitations: { type: array, items: { type: string } }
+                  comparisons:
+                    type: array
+                    items:
+                      type: object
+                      required: [id, verdict, findings, excerpts, sourceTruthChecked]
+                      properties:
+                        id: { type: string }
+                        verdict: { enum: [compatible, incompatible, unknown] }
+                        findings: { type: array, items: { type: object } }
+                        excerpts: { type: object }
+                        sourceTruthChecked: { const: false }
+        '404':
+          description: Report has not been published at this path. Error bodies are host-defined.
