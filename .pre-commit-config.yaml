@@ -1,0 +1,13 @@
+repos:
+  - repo: local
+    hooks:
+      - id: whitespace
+        name: Check staged whitespace
+        entry: git diff --cached --check
+        language: system
+        pass_filenames: false
+      - id: obvious-secrets
+        name: Check for common credential formats
+        entry: ./scripts/check_secrets.sh
+        language: system
+        pass_filenames: false

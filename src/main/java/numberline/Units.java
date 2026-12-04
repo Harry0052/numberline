@@ -7,7 +7,7 @@ import java.util.Map;
 
 /**
  * Exact allowlist. Factors are rational and terminating. Currency identity is not a factor:
- * USD and EUR are recognized codes with no exchange rate between them.
+ * USD, EUR, and EGP are recognized codes with no exchange rate among them.
  */
 public final class Units {
     public enum Dimension {
@@ -34,7 +34,7 @@ public final class Units {
 
     public static final List<String> IDS =
             List.of("mg", "g", "kg", "percent", "per_100", "per_1000", "proportion", "money", "count");
-    public static final List<String> CURRENCIES = List.of("USD", "EUR");
+    public static final List<String> CURRENCIES = List.of("USD", "EUR", "EGP");
 
     private static final Map<String, UnitDef> BY_ID = Map.of(
             "mg", def("mg", Dimension.MASS, "1", "1000", false),

@@ -25,19 +25,32 @@ jobs:
           java-version: "21"
           cache: maven
 
-      - name: Test
-        run: ./mvnw -B -ntp verify
+      - name: Set up Node
+        uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: "24"
 
-      - name: Demo
-        run: ./scripts/demo.sh
+      - name: Source checks
+        run: |
+          git diff-tree --check -r HEAD
+          ./scripts/check_secrets.sh
+          for file in demo/*.mjs web-tests/*.mjs; do node --check "$file"; done
+          python3 -m py_compile scripts/fetch_data.py scripts/prepare_demo.py scripts/pin_egypt.py
 
-      - name: Upload demo artifacts
+      - name: Test, coverage, and demo
+        run: make verify
+
+      - name: Audit resolved Maven dependencies
+        run: |
+          ./mvnw -B -ntp org.apache.maven.plugins:maven-dependency-plugin:3.10.0:tree -DoutputType=json -DoutputFile=target/dependencies.json
+          python3 scripts/audit_dependencies.py target/dependencies.json
+
+      - name: Upload demo and coverage artifacts
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: numberline-demo
           if-no-files-found: error
           path: |
-            target/demo-report.txt
-            target/demo-report.json
-            target/invalid-stderr.txt
+            target/site/
+            target/coverage/
             target/numberline-0.1.0.jar

@@ -37,6 +37,9 @@ class NumbersAndUnitsTest {
         assertEquals(Units.Dimension.COUNT, Units.require("count").dimension());
         InvalidInputException unknown = assertThrows(InvalidInputException.class, () -> Units.require("furlong"));
         assertEquals("unit", unknown.category());
+        Units.requireCurrency("USD");
+        Units.requireCurrency("EUR");
+        Units.requireCurrency("EGP");
         assertThrows(InvalidInputException.class, () -> Units.requireCurrency("GBP"));
     }
 }

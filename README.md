@@ -1,84 +1,94 @@
 # NumberLine
 
-NumberLine flags numerical comparisons that use incompatible units, denominators, currencies, or reporting periods.
+Language: **Java 21**.
 
-A methods reviewer supplies an annotated Markdown passage and a structured claim file. The tool classifies each binary comparison as `compatible`, `incompatible`, or `unknown` from the declared basis fields. It shows normalized values when a conversion is allowed, the exact UTF-8 byte span of each side, and a stable rule id for every finding. It does not decide whether the passage is true.
+[![Live demo](https://img.shields.io/badge/live-demo-146759)](https://harry0052.github.io/numberline/)
+[![CI](https://github.com/Harry0052/numberline/actions/workflows/ci.yml/badge.svg)](https://github.com/Harry0052/numberline/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+[![Java 21](https://img.shields.io/badge/language-Java%2021-b07219)](pom.xml)
 
-## Prerequisites
+**[Open the live demo](https://harry0052.github.io/numberline/).**
+Mirror, if Pages is not up yet: [numberline-demo.harrymalhi.chatgpt.site](https://numberline-demo.harrymalhi.chatgpt.site/).
 
-- Java 21
-- A shell that can run the Maven Wrapper (`mvnw`)
+**Egypt, WDI years 2022–2023: GDP −16.95% in current US dollars and +29.49% in current local currency.**
+The signs are opposite, 46.44 percentage points apart. NumberLine marks the 2023 levels incompatible (`NL-CURRENCY`) and does not apply the official exchange rate, which rose +59.84% in local currency units per US dollar.
+Source: World Bank World Development Indicators, CC BY 4.0, provider update 2026-11-11. 64 pinned cells (40 Germany, 24 Egypt). Details in [data sources](docs/data-sources.md) and [validation](docs/validation.md).
 
-The wrapper downloads Maven 3.9.16 from Maven Central on the first run. No other install step and no network call at lint time are required. The demo does not use a paid service.
+![NumberLine first screen: Egypt GDP down 16.95% in US dollars and up 29.49% in local currency](docs/live-demo.png)
 
-## Install and test
+## Quickstart
+
+With Java 21, Python 3, and Make:
 
 ```sh
-./mvnw -B -ntp verify
+make demo
 ```
 
-`verify` compiles the project and runs the unit tests, including the frozen 24-case fixture.
+Open <http://127.0.0.1:8000>. The first run of the Maven Wrapper fetches Maven and
+build dependencies. After that, the demo reads the committed WDI extracts and
+does not call an API. The browser does not need a model, API key, or account.
 
-## Demo
+## CLI
 
-From a checkout, after the command above or on its own:
-
-```sh
-./scripts/demo.sh
-```
-
-That packages `target/numberline-0.1.0.jar`, writes the reports, and runs one invalid file. The same lint without the script is:
+Run the linter against the demo's generated source and annotations:
 
 ```sh
-./mvnw -B -ntp -DskipTests package
+./scripts/build_site.sh
 java -jar target/numberline-0.1.0.jar lint \
-  --document fixtures/research-report.md \
-  --claims fixtures/claims.json \
+  --document target/site/passage.md \
+  --claims target/site/claims.json \
   --format text \
-  --output target/demo-report.txt
+  --output target/wdi-report.txt
 ```
 
-JSON for CI uses `--format json --output target/demo-report.json`.
+The same [versioned report JSON](demo/openapi.yaml) feeds the browser. To lint
+your own file, see the [annotation contract](docs/data-contract.md). Exit codes:
+0 report written, 1 usage or missing file, 2 invalid input, 3 findings when
+`--fail-on findings` is enabled. Reports are local unless you distribute them.
 
-### Expected result
+## What it checks
 
-The text report contains:
+- Match explicitly declared bases and classify each comparison as compatible,
+  incompatible, or unknown.
+- Normalize supported physical units and rate scales using exact BigDecimal
+  factors. Compare magnitudes only after bases match.
+- Locate annotations by exact UTF-8 byte range and explain warnings with stable
+  rule IDs. Distinguish malformed inputs from missing basis.
+- Do not apply exchange rates, infer definitions from prose, prorate reporting
+  windows, or determine source truth. Recognized currency codes are USD, EUR,
+  and EGP, with no rate among them. Each input is bounded to 1 MiB and each
+  report to 256 comparisons.
 
-```text
-summary: total=24 compatible=10 incompatible=9 unknown=5
+## Architecture
+
+```mermaid
+flowchart LR
+    A[WDI bulk archives] --> B[Pinned Germany and Egypt cells]
+    B --> C[Annotated Markdown and JSON claims]
+    C --> D[Java validation and exact normalization]
+    D --> E[Versioned linter report]
+    E --> F[First-screen finding and comparison desk]
 ```
 
-`C01` is compatible: `1.2 kg` and `1,200 g` normalize to `1200 g`. `C06` is incompatible: both sides are `8` percent, and the denominators are orders versus customers. Reports are written to:
+Java 21, Maven, Jackson, JUnit, and a dependency-free HTML/JS viewer.
+The site uses relative links so GitHub Pages can serve it at `/numberline/`.
+See [architecture](docs/ARCHITECTURE.md), [source data](docs/data-sources.md),
+[tool choices](docs/foundation.md), and [threat model](docs/THREAT_MODEL.md).
 
-- `target/demo-report.txt`
-- `target/demo-report.json`
+## Verify and contribute
 
-The invalid sample `fixtures/invalid/nonfinite.json` exits `2` and prints `invalid_input: number:` on the error stream. It does not write a report.
+`make verify` runs JUnit, including the frozen 24-case behavioral oracle,
+generates JaCoCo output locally, builds the demo, and checks the web view with
+Node. The public demo uses the WDI extracts only. The 24-case file is an
+authored rule fixture, not a published dataset.
+See [validation](docs/validation.md), [contributing](CONTRIBUTING.md),
+[conduct](CODE_OF_CONDUCT.md), and [security](SECURITY.md).
 
-Exit codes: `0` report written, `1` usage or missing file, `2` invalid input, `3` with `--fail-on findings` when any comparison is not compatible. The default demo exits `0` because incompatible and unknown rows are successful classifications. Diagnostics stay on the error stream.
+GitHub Pages publishes `target/site` when **Settings → Pages → Source** is
+**GitHub Actions**. The workflow is [Publish NumberLine demo](.github/workflows/pages.yml).
+Asset URLs are relative, which is what the project site at `/numberline/` needs.
 
-`numberline help` lists the options.
+## License
 
-## What the reviewer sees
-
-Each comparison names the basis fields that differ, whether conversion was attempted, and which metadata is still required. A change to a denominator, population, period, or currency is a finding with a rule id, in the same report as a change to a number. Arithmetic equality is reported only after the basis is compatible. `C04` is the example: the units match after conversion, and the magnitudes do not.
-
-Trace one finding back to the passage: in `target/demo-report.txt`, the `C06` lines cite rule `NL-DENOMINATOR`, the two denominator phrases, and the byte spans. Those spans slice `fixtures/research-report.md`.
-
-## Limits
-
-- Units: `mg`, `g`, `kg`, `percent`, `per_100`, `per_1000`, `proportion`, `money`, `count`.
-- Currencies: `USD` and `EUR`, with no exchange rate.
-- Periods are exact ISO-8601 dates. Unequal windows are not prorated, and different years are not inflation-adjusted.
-- A rate keeps its numerator, denominator, and population. Those do not collapse into a dimensionless percent.
-- Missing required metadata is `unknown`. Malformed JSON, a bad hash, a span that splits a code point, an unknown unit, or a nonfinite value is invalid input.
-- Document and claims files are limited to 1 MiB and 256 comparisons.
-- There is no separate model or hardware demo.
-
-## Fixtures
-
-`fixtures/research-report.md` and `fixtures/claims.json` are original text covered by the repository MIT license. They are not a clinical record and not a financial filing. Checksums and the regeneration command are in `fixtures/MANIFEST.md`. The hand calculations are in `fixtures/oracle.md`. Regenerate with `python3 scripts/build_fixtures.py` if you edit the passage; the script does not download data.
-
-## License and reports
-
-The project license is [MIT](LICENSE). Third-party notices are in [NOTICE](NOTICE). Security reports go through [SECURITY.md](SECURITY.md). See [CONTRIBUTING.md](CONTRIBUTING.md) for tests and commits. The version history is [CHANGELOG.md](CHANGELOG.md).
+MIT. See [LICENSE](LICENSE) and [third-party notices](THIRD_PARTY_NOTICES.md).
+World Bank and IMF attribution are in [data sources](docs/data-sources.md).
