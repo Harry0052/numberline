@@ -45,6 +45,12 @@ try {
   }))
   selector.addEventListener('change', () => display(views[Number(selector.value)]))
   display(views[0])
+  const featured = report.comparisons.find(item => item.id === 'WDI-01')
+  const currency = featured && featured.findings.find(item => item.ruleId === 'NL-CURRENCY')
+  const engine = byId('engine-verdict')
+  if (engine && currency) {
+    engine.textContent = `${featured.verdict} · ${currency.ruleId}. ${currency.message}`
+  }
   byId('desk').hidden = false
 } catch {
   status.textContent = 'The report could not be loaded. Try reloading or open the machine report below.'

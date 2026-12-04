@@ -1,19 +1,20 @@
 # NumberLine
 
-[![Live demo](https://img.shields.io/badge/live-demo-146759)](https://numberline-demo.harrymalhi.chatgpt.site/)
+Language: **Java 21**.
+
+[![Live demo](https://img.shields.io/badge/live-demo-146759)](https://harry0052.github.io/numberline/)
 [![CI](https://github.com/Harry0052/numberline/actions/workflows/ci.yml/badge.svg)](https://github.com/Harry0052/numberline/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
-[![Version 0.1.0](https://img.shields.io/badge/version-0.1.0-blue.svg)](CHANGELOG.md)
-[![Coverage report](https://img.shields.io/badge/coverage-CI%20artifact-595d70.svg)](https://github.com/Harry0052/numberline/actions/workflows/ci.yml)
+[![Java 21](https://img.shields.io/badge/language-Java%2021-b07219)](pom.xml)
 
-Flag numerical comparisons that use incompatible units, denominators, currencies, or reporting periods.
+**[Open the live demo](https://harry0052.github.io/numberline/).**
+Mirror, if Pages is not up yet: [numberline-demo.harrymalhi.chatgpt.site](https://numberline-demo.harrymalhi.chatgpt.site/).
 
-**[Open the live demo](https://numberline-demo.harrymalhi.chatgpt.site/).** Review six
-annotated comparisons drawn from the World Bank's World Development Indicators
-for Germany. Try **Same GDP, different currencies** to see why the engine
-declines arithmetic, or **Rate and proportion** to see exact normalization.
+**Egypt, WDI years 2022–2023: GDP −16.95% in current US dollars and +29.49% in current local currency.**
+The signs are opposite, 46.44 percentage points apart. NumberLine marks the 2023 levels incompatible (`NL-CURRENCY`) and does not apply the official exchange rate, which rose +59.84% in local currency units per US dollar.
+Source: World Bank World Development Indicators, CC BY 4.0, provider update 2026-11-11. 64 pinned cells (40 Germany, 24 Egypt). Details in [data sources](docs/data-sources.md) and [validation](docs/validation.md).
 
-![The live NumberLine comparison reviewer, showing the data-backed comparison menu](docs/live-demo.jpg)
+![NumberLine first screen: Egypt GDP down 16.95% in US dollars and up 29.49% in local currency](docs/live-demo.png)
 
 ## Quickstart
 
@@ -24,9 +25,8 @@ make demo
 ```
 
 Open <http://127.0.0.1:8000>. The first run of the Maven Wrapper fetches Maven and
-build dependencies; the demo otherwise runs from the committed public data
-snapshot without external API calls. The browser does not need a model, API key,
-or account.
+build dependencies. After that, the demo reads the committed WDI extracts and
+does not call an API. The browser does not need a model, API key, or account.
 
 ## CLI
 
@@ -55,43 +55,40 @@ your own file, see the [annotation contract](docs/data-contract.md). Exit codes:
 - Locate annotations by exact UTF-8 byte range and explain warnings with stable
   rule IDs. Distinguish malformed inputs from missing basis.
 - Do not apply exchange rates, infer definitions from prose, prorate reporting
-  windows, or determine source truth. The CLI allows only USD and EUR as currency
-  identifiers and bounds each input to 1 MiB and each report to 256 comparisons.
+  windows, or determine source truth. Recognized currency codes are USD, EUR,
+  and EGP, with no rate among them. Each input is bounded to 1 MiB and each
+  report to 256 comparisons.
 
 ## Architecture
 
 ```mermaid
 flowchart LR
-    A[WDI snapshots or reviewer files] --> B[Annotated Markdown and JSON claims]
-    B --> C[Java validation and exact normalization]
-    C --> D[Versioned linter report]
-    D --> E[CLI output]
-    D --> F[Read-only web reviewer]
+    A[WDI bulk archives] --> B[Pinned Germany and Egypt cells]
+    B --> C[Annotated Markdown and JSON claims]
+    C --> D[Java validation and exact normalization]
+    D --> E[Versioned linter report]
+    E --> F[First-screen finding and comparison desk]
 ```
 
 Java 21, Maven, Jackson, JUnit, and a dependency-free HTML/JS viewer.
+The site uses relative links so GitHub Pages can serve it at `/numberline/`.
 See [architecture](docs/ARCHITECTURE.md), [source data](docs/data-sources.md),
 [tool choices](docs/foundation.md), and [threat model](docs/THREAT_MODEL.md).
-Current scope is intentionally narrow; potential future work includes additional
-supported units and clearer review of explicitly declared comparison purpose,
-without conflating compatibility and source truth.
 
 ## Verify and contribute
 
-`make verify` runs JUnit (including the frozen 24-case historical oracle),
-generates JaCoCo output locally, builds the demo and exercises the web view model
-with Node. The public demo and quickstart use real data only; historical tests
-remain behavioral input-validation cases and are never published as demo data.
+`make verify` runs JUnit, including the frozen 24-case behavioral oracle,
+generates JaCoCo output locally, builds the demo, and checks the web view with
+Node. The public demo uses the WDI extracts only. The 24-case file is an
+authored rule fixture, not a published dataset.
 See [validation](docs/validation.md), [contributing](CONTRIBUTING.md),
 [conduct](CODE_OF_CONDUCT.md), and [security](SECURITY.md).
 
-To deploy from `main` on GitHub Pages, set **Settings → Pages → Source** to
-**GitHub Actions** and run **Publish NumberLine demo**. The public demo linked
-above runs on a separate free static host; no GitHub Pages setup is required to
-try it.
+GitHub Pages publishes `target/site` when **Settings → Pages → Source** is
+**GitHub Actions**. The workflow is [Publish NumberLine demo](.github/workflows/pages.yml).
+Asset URLs are relative, which is what the project site at `/numberline/` needs.
 
 ## License
 
 MIT. See [LICENSE](LICENSE) and [third-party notices](THIRD_PARTY_NOTICES.md).
-World Bank data and upstream attribution are covered separately in
-[data sources](docs/data-sources.md).
+World Bank and IMF attribution are in [data sources](docs/data-sources.md).

@@ -35,7 +35,7 @@ jobs:
           git diff-tree --check -r HEAD
           ./scripts/check_secrets.sh
           for file in demo/*.mjs web-tests/*.mjs; do node --check "$file"; done
-          python3 -m py_compile scripts/fetch_data.py scripts/prepare_demo.py
+          python3 -m py_compile scripts/fetch_data.py scripts/prepare_demo.py scripts/pin_egypt.py
 
       - name: Test, coverage, and demo
         run: make verify

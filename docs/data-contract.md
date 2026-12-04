@@ -24,7 +24,7 @@ Each operand:
 | `span.start`, `span.end` | UTF-8 byte offsets, `end >= start`, both on code-point boundaries, inside the document, at most 500 bytes |
 | `value` | String, at most 64 characters. Finite decimal. Optional thousands commas. No exponent |
 | `unit` | `mg`, `g`, `kg`, `percent`, `per_100`, `per_1000`, `proportion`, `money`, or `count` |
-| `currency` | `null`, or `USD` or `EUR` when `unit` is `money` |
+| `currency` | `null`, or `USD`, `EUR`, or `EGP` when `unit` is `money` |
 | `periodStart`, `periodEnd` | Both `null`, or both real `YYYY-MM-DD` dates with end on or after start |
 | `numerator`, `denominator`, `populationKey` | `null` or a short text without control characters |
 
